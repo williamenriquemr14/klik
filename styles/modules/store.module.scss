@@ -1,10 +1,6 @@
 @import '../variables';
 @import '../mixins';
 
-// ==============================================================================
-// PUBLIC STORE - LIGHT THEME (Cookbooker warm palette)
-// ==============================================================================
-
 .storeContainer {
   --color-canvas: #f9f4ef;
   --color-paper: #ffffff;
@@ -132,7 +128,7 @@
   margin-bottom: $spacing-6;
   box-shadow: $shadow-subtle;
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   gap: 20px;
   text-align: left;
 
@@ -918,5 +914,4 @@
     transition: none !important;
   }
 }
-
 

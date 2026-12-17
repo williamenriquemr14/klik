@@ -9,9 +9,6 @@ import { createStore, createProduct } from "@/lib/supabase/db";
 import {
   isValidEmail,
   isValidInstagram,
-  sanitizeStoreName,
-  sanitizeInstagram,
-  sanitizeEmail,
 } from "@/lib/security/sanitize";
 import ImageUpload from "@/components/ui/ImageUpload";
 import MultiImageUpload from "@/components/ui/MultiImageUpload";
@@ -25,7 +22,6 @@ import {
   Sparkles,
   Loader2,
   AlertCircle,
-  AtSign,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import Logo from "@/components/ui/Logo";
@@ -36,12 +32,6 @@ export default function OnboardingPage() {
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  // Instagram fast import state
-  const [instaInput, setInstaInput] = useState("");
-  const [isImportingInsta, setIsImportingInsta] = useState(false);
-  const [instaSuccessMsg, setInstaSuccessMsg] = useState<string | null>(null);
-  const [instaErrorMsg, setInstaErrorMsg] = useState<string | null>(null);
 
   // Paso 1: Info básica
   const [storeName, setStoreName] = useState("");
@@ -88,55 +78,6 @@ export default function OnboardingPage() {
 
   const storeSlug = slugify(storeName || "mi-tienda");
 
-  const handleImportInstagram = async () => {
-    if (!instaInput.trim()) {
-      setInstaErrorMsg("Ingresa tu usuario de Instagram para importar.");
-      return;
-    }
-
-    setIsImportingInsta(true);
-    setInstaErrorMsg(null);
-    setInstaSuccessMsg(null);
-
-    try {
-      const res = await fetch("/api/instagram/import", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: instaInput.trim() }),
-      });
-
-      const result = await res.json();
-      if (!res.ok || !result.success) {
-        throw new Error(
-          result.error || "No pudimos obtener los datos de tu cuenta.",
-        );
-      }
-
-      const { data } = result;
-      if (data.name) setStoreName(data.name);
-      if (data.description) setDescription(data.description);
-      if (data.logoUrl) setLogoUrl(data.logoUrl);
-      if (data.whatsapp) setWhatsapp(data.whatsapp);
-      if (data.city) setCity(data.city);
-      if (data.instagram) setInstagram(data.instagram);
-
-      const items = [];
-      if (data.name) items.push("nombre");
-      if (data.description) items.push("bio");
-      if (data.logoUrl) items.push("logo");
-      if (data.whatsapp) items.push("WhatsApp");
-      if (data.city) items.push("ciudad");
-
-      setInstaSuccessMsg(
-        `¡Detalles de @${data.username} importados con éxito! (${items.join(", ")}).`,
-      );
-    } catch (err: any) {
-      setInstaErrorMsg(err.message || "Error al importar desde Instagram.");
-    } finally {
-      setIsImportingInsta(false);
-    }
-  };
-
   const handleNext = async () => {
     setErrorMessage(null);
 
@@ -153,7 +94,7 @@ export default function OnboardingPage() {
       }
       if (!isValidEmail(storeEmail.trim())) {
         setErrorMessage(
-          "El correo ingresado no tiene un formato válido (ej. tienda@correo.com).",
+          "El correo ingresado no tiene un formato válido (ej. tienda@example.com).",
         );
         return;
       }
@@ -441,137 +382,6 @@ export default function OnboardingPage() {
                     </p>
                   </div>
 
-                  {/* INSTAGRAM FAST IMPORT SHORTCUT */}
-                  <div
-                    style={{
-                      backgroundColor: "var(--color-canvas)",
-                      border: "1px solid var(--color-hairline)",
-                      borderRadius: "16px",
-                      padding: "0.85rem 1rem",
-                      marginBottom: "1.25rem",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "0.5rem",
-                        marginBottom: "0.45rem",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.45rem",
-                        }}
-                      >
-                        <AtSign size={15} />
-                        <span
-                          style={{
-                            fontSize: "0.8125rem",
-                            fontWeight: 600,
-                            color: "var(--color-ink)",
-                          }}
-                        >
-                          ¿Tienes Instagram para tu tienda?
-                        </span>
-                      </div>
-                      <span
-                        style={{
-                          fontSize: "0.6875rem",
-                          color: "var(--color-mid-gray)",
-                        }}
-                      >
-                        Autocompletar
-                      </span>
-                    </div>
-
-                    <div style={{ display: "flex", gap: "0.5rem" }}>
-                      <input
-                        type="text"
-                        className="input"
-                        placeholder="@tu_tienda (importar datos)"
-                        value={instaInput}
-                        onChange={(e) => {
-                          setInstaInput(e.target.value);
-                          if (instaErrorMsg) setInstaErrorMsg(null);
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            handleImportInstagram();
-                          }
-                        }}
-                        style={{
-                          fontSize: "0.8125rem",
-                          padding: "0.45rem 0.75rem",
-                        }}
-                      />
-                      <button
-                        type="button"
-                        className="btn btn--secondary btn--sm"
-                        onClick={handleImportInstagram}
-                        disabled={isImportingInsta}
-                        style={{
-                          whiteSpace: "nowrap",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.35rem",
-                        }}
-                      >
-                        {isImportingInsta ? (
-                          <>
-                            <Loader2 size={13} className="spin" />
-                            <span>Importando...</span>
-                          </>
-                        ) : (
-                          <>
-                            <Sparkles size={13} />
-                            <span>Importar</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-
-                    {instaSuccessMsg && (
-                      <div
-                        style={{
-                          marginTop: "0.5rem",
-                          fontSize: "0.75rem",
-                          color: "#4ade80",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.35rem",
-                        }}
-                      >
-                        <Check size={13} />
-                        <span>{instaSuccessMsg}</span>
-                      </div>
-                    )}
-
-                    {instaErrorMsg && (
-                      <div
-                        style={{
-                          marginTop: "0.5rem",
-                          fontSize: "0.75rem",
-                          color: "#f87171",
-                          display: "flex",
-                          alignItems: "flex-start",
-                          gap: "0.35rem",
-                          lineHeight: 1.35,
-                        }}
-                      >
-                        <AlertCircle
-                          size={13}
-                          style={{ flexShrink: 0, marginTop: "2px" }}
-                        />
-                        <span>{instaErrorMsg}</span>
-                      </div>
-                    )}
-                  </div>
-
                   <div className="form-group">
                     <label htmlFor="storeName">Nombre de tu tienda *</label>
                     <input
@@ -598,7 +408,7 @@ export default function OnboardingPage() {
                       id="storeEmail"
                       type="email"
                       className="input"
-                      placeholder="contacto@mitienda.pe"
+                      placeholder="tienda@example.com"
                       value={storeEmail}
                       onChange={(e) => setStoreEmail(e.target.value)}
                       required
@@ -641,7 +451,7 @@ export default function OnboardingPage() {
                       id="whatsapp"
                       type="tel"
                       className="input"
-                      placeholder="+51 999 888 777"
+                      placeholder="+51 9XX XXX XXX"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
                       required

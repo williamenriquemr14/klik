@@ -34,8 +34,6 @@ export default function MultiImageUpload({
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [showUrlInput, setShowUrlInput] = useState(false);
-  const [manualUrl, setManualUrl] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const processFiles = async (fileList: FileList | File[]) => {
@@ -124,18 +122,6 @@ export default function MultiImageUpload({
     const target = images[index];
     const rest = images.filter((_, idx) => idx !== index);
     onChange([target, ...rest]);
-  };
-
-  const handleAddManualUrl = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!manualUrl.trim()) return;
-    if (images.length >= maxImages) {
-      setErrorMessage(`Límite de ${maxImages} fotos alcanzado.`);
-      return;
-    }
-    onChange([...images, manualUrl.trim()]);
-    setManualUrl('');
-    setShowUrlInput(false);
   };
 
   return (
@@ -253,38 +239,6 @@ export default function MultiImageUpload({
         onChange={handleInputChange}
         className={styles.hiddenInput}
       />
-
-      {/* Opción para agregar URL manual */}
-      {images.length < maxImages && (
-        <div>
-          <button
-            type="button"
-            className={styles.urlToggle}
-            onClick={() => setShowUrlInput(!showUrlInput)}
-          >
-            {showUrlInput ? 'Ocultar campo de enlace' : '+ O agregar foto por enlace/URL'}
-          </button>
-
-          {showUrlInput && (
-            <div className={styles.urlInputRow}>
-              <input
-                type="url"
-                className="input input--sm"
-                placeholder="https://ejemplo.com/producto.jpg"
-                value={manualUrl}
-                onChange={(e) => setManualUrl(e.target.value)}
-              />
-              <button
-                type="button"
-                className="btn btn--secondary btn--sm"
-                onClick={handleAddManualUrl}
-              >
-                Agregar
-              </button>
-            </div>
-          )}
-        </div>
-      )}
 
       {helperText && <span className={styles.helperText}>{helperText}</span>}
 

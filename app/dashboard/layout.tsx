@@ -1,5 +1,6 @@
 "use client";
 
+import { activationLink } from "@/lib/support";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -287,7 +288,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* AVISO DE ACTIVACIÓN PENDIENTE (KUBO Studio 906013310) */}
+        {/* AVISO DE ACTIVACIÓN PENDIENTE */}
         {store && store.is_active === false && (
           <div
             style={{
@@ -343,9 +344,9 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
             </div>
 
             <a
-              href={`https://wa.me/51906013310?text=${encodeURIComponent(
+              href={activationLink(
                 `Hola KUBO Studio, solicito activar la suscripción para mi tienda ${store.name || currentName} (slug: ${store.slug || currentSlug})`
-              )}`}
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--primary btn--sm"
@@ -455,7 +456,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                       1
                     </div>
                     <div style={{ fontSize: "0.85rem", color: "#333", lineHeight: 1.4 }}>
-                      Escríbenos al WhatsApp oficial de <strong>KUBO Studio</strong> solicitando la activación de tu tienda.
+                      Escribe al equipo de <strong>KUBO Studio</strong> solicitando la activación de tu tienda.
                     </div>
                   </div>
 
@@ -507,9 +508,9 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                 </div>
 
                 <a
-                  href={`https://wa.me/51906013310?text=${encodeURIComponent(
+                  href={activationLink(
                     `Hola KUBO Studio, solicito activar la suscripción para mi tienda ${store.name || currentName} (slug: ${store.slug || currentSlug})`
-                  )}`}
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn--primary btn--lg"
@@ -526,7 +527,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                     gap: "0.6rem",
                   }}
                 >
-                  <MessageCircle size={20} /> Solicitar activación por WhatsApp
+                  <MessageCircle size={20} /> Solicitar activación
                 </a>
               </div>
             </div>

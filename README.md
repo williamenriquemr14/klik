@@ -10,7 +10,7 @@
 - **Showcase con Carrusel Interactivo**: Soporte multi-imagen para productos con galerías interactivas.
 - **Checkout sin Fricción con DNI**: Registro obligatorio de DNI de 8 dígitos para control de entregas y facturación.
 - **Cierre en WhatsApp en 1 Clic**: Envío automatizado de la orden estructurada con productos, cantidades, variantes, DNI y dirección.
-- **Importador desde Instagram**: Autocompleta nombre, biografía, foto/logo de alta calidad, ciudad y WhatsApp con solo ingresar el `@usuario`.
+- **Configuración manual**: completa los datos de la tienda y sus redes sociales. Crea productos y selecciona imágenes propias o autorizadas desde tu dispositivo.
 - **Panel de Control Operativo (Dashboard)**:
   - Gestión de pedidos con actualización de estados en tiempo real (_Nuevo, Contactado, Confirmado, Entregado, Cancelado_).
   - Generador de respuestas predeterminadas para WhatsApp por cada estado de pedido.
@@ -18,8 +18,8 @@
   - Automatizaciones y recordatorios de seguimiento a clientes.
   - Estadísticas y embudo de conversión en tiempo real.
 - **Onboarding Guiado en 4 Pasos**: Configuración de tienda y catálogo en menos de 3 minutos.
-- **Diseño Geist Monocromático & Modo Oscuro Obsidian**: Interfaz minimalista inspirada en `DESIGN.md` con paleta obsidian (`#0a0a0a`), bordes hairline y logotipo vectorial oficial.
-- **Páginas Legales Adaptadas a Perú**: Términos y Condiciones y Política de Privacidad conforme a la Ley N° 29733 (Protección de Datos Personales).
+- **Diseño de Klik**: catálogo adaptable con tipografía Inter y logotipo propio.
+- **Páginas legales en borrador**: requieren revisión legal en Perú antes de publicarse. El formulario de reclamaciones solo genera una vista local.
 
 ---
 
@@ -28,12 +28,18 @@
 - **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
 - **Lenguaje**: TypeScript
 - **Estilos**: Vanilla CSS & SCSS Modules con metodología BEM
-- **Tipografía**: [Geist](https://vercel.com/font)
-- **Base de Datos & Auth & Storage**: [Supabase](https://supabase.com/)
+- **Tipografía**: [Inter](https://github.com/rsms/inter)
+- **Base de datos y archivos**: [Supabase](https://supabase.com/)
 - **Iconografía**: [Lucide React](https://lucide.dev/)
 - **SEO & Metadatos**: JSON-LD Structured Data (Schema.org), OpenGraph y Sitemap dinámico
 
 ---
+
+## Uso local y límites de la demostración
+
+El registro y el inicio de sesión guardan una sesión local de prueba. No verifican contraseñas en un servidor. Usa datos ficticios y un proyecto de prueba aislado. Antes de producción implementa autenticación y controles de acceso, revisa la privacidad de los archivos y conecta el libro de reclamaciones a un sistema que registre y atienda solicitudes.
+
+Configura `NEXT_PUBLIC_SUPPORT_WHATSAPP` con el número público del negocio y su código de país si deseas recibir solicitudes de activación por WhatsApp. Si queda vacío, se abre un correo a soporte. Verifica los canales de contacto antes de publicar.
 
 ## Instalación y Configuración Local
 

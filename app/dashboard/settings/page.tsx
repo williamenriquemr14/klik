@@ -1,5 +1,6 @@
 "use client";
 
+import { activationLink } from "@/lib/support";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import styles from "@/styles/modules/dashboard.module.scss";
@@ -22,7 +23,6 @@ import {
   AlertCircle,
   Save,
   Loader2,
-  AtSign,
   Plus,
   Trash2,
   Smartphone,
@@ -54,11 +54,6 @@ function SettingsContent() {
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  // Instagram import states
-  const [instaHandleInput, setInstaHandleInput] = useState("");
-  const [isImportingInsta, setIsImportingInsta] = useState(false);
-  const [instaFeedback, setInstaFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   // Store fields
   const [name, setName] = useState(contextStore?.name || "");
@@ -104,44 +99,6 @@ function SettingsContent() {
     }
     loadSettings();
   }, [contextStore?.id]);
-
-  const handleImportInstagram = async (overrideUser?: string) => {
-    const rawTarget = (overrideUser || instaHandleInput || instagram).trim();
-    if (!rawTarget) {
-      setInstaFeedback({ type: "error", message: "Por favor ingresa un nombre de usuario de Instagram (ej. @mitienda)" });
-      return;
-    }
-    setIsImportingInsta(true);
-    setInstaFeedback(null);
-    try {
-      const res = await fetch("/api/instagram/import", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: rawTarget }),
-      });
-      const result = await res.json();
-      if (!res.ok || !result.success) throw new Error(result.error || "No se pudieron extraer los datos de la cuenta.");
-      const { data } = result;
-      if (data.name) setName(data.name);
-      if (!slug || slug.trim() === "") setSlug(slugify(data.name || data.username));
-      if (data.description) setDescription(data.description);
-      if (data.logoUrl) setLogoUrl(data.logoUrl);
-      if (data.whatsapp) setWhatsapp(data.whatsapp);
-      if (data.city) setCity(data.city);
-      if (data.instagram) { setInstagram(data.instagram); setInstaHandleInput(data.instagram); }
-      const summaryList = [];
-      if (data.name) summaryList.push("Nombre");
-      if (data.description) summaryList.push("Biografía");
-      if (data.logoUrl) summaryList.push("Logo");
-      if (data.whatsapp) summaryList.push("WhatsApp");
-      if (data.city) summaryList.push("Ciudad");
-      setInstaFeedback({ type: "success", message: `¡Perfil @${data.username} importado con éxito! Se cargaron: ${summaryList.join(", ")}. Recuerda hacer clic en "Guardar Datos" para guardar.` });
-    } catch (err: any) {
-      setInstaFeedback({ type: "error", message: err.message || "Error al conectar con Instagram." });
-    } finally {
-      setIsImportingInsta(false);
-    }
-  };
 
   const handleSaveStore = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -289,39 +246,6 @@ function SettingsContent() {
               </div>
             )}
 
-            {/* INSTAGRAM FAST IMPORT */}
-            <div style={{ backgroundColor: "var(--color-canvas)", border: "1px solid var(--color-hairline)", borderRadius: "16px", padding: "1.15rem 1.25rem", marginBottom: "1.5rem" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.4rem" }}>
-                <div style={{ width: "32px", height: "32px", borderRadius: "50%", backgroundColor: "var(--color-ink)", color: "var(--color-paper)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <AtSign size={17} />
-                </div>
-                <div>
-                  <h3 style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--color-ink)", margin: 0 }}>Importar detalles desde Instagram</h3>
-                  <p style={{ fontSize: "0.8125rem", color: "var(--color-mid-gray)", margin: 0 }}>Autocompleta nombre, bio, logo, WhatsApp y ciudad con tu @usuario.</p>
-                </div>
-              </div>
-              <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.85rem", alignItems: "center" }}>
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Ej. @mitienda o enlace de perfil"
-                  value={instaHandleInput}
-                  onChange={(e) => setInstaHandleInput(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleImportInstagram(); } }}
-                  style={{ flex: 1 }}
-                />
-                <button type="button" className="btn btn--secondary" onClick={() => handleImportInstagram()} disabled={isImportingInsta} style={{ whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                  {isImportingInsta ? <><Loader2 size={15} className="spin" /><span>Importando...</span></> : <><Sparkles size={15} /><span>Importar</span></>}
-                </button>
-              </div>
-              {instaFeedback && (
-                <div style={{ marginTop: "0.85rem", padding: "0.65rem 0.85rem", borderRadius: "10px", fontSize: "0.8125rem", display: "flex", alignItems: "flex-start", gap: "0.5rem", backgroundColor: instaFeedback.type === "success" ? "rgba(34, 197, 94, 0.1)" : "rgba(239, 68, 68, 0.1)", color: instaFeedback.type === "success" ? "#16a34a" : "#ef4444", border: `1px solid ${instaFeedback.type === "success" ? "rgba(34, 197, 94, 0.25)" : "rgba(239, 68, 68, 0.25)"}` }}>
-                  {instaFeedback.type === "success" ? <Check size={16} style={{ marginTop: "2px", flexShrink: 0 }} /> : <AlertCircle size={16} style={{ marginTop: "2px", flexShrink: 0 }} />}
-                  <span>{instaFeedback.message}</span>
-                </div>
-              )}
-            </div>
-
             <form onSubmit={handleSaveStore}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "2rem", marginTop: "0.85rem", alignItems: "start" }}>
                 <div className="form-group">
@@ -343,20 +267,17 @@ function SettingsContent() {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", marginTop: "0.85rem", alignItems: "start" }}>
                 <div className="form-group">
                   <label>WhatsApp de Ventas *</label>
-                  <input type="tel" className="input" placeholder="+51 999 888 777" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} required />
+                  <input type="tel" className="input" placeholder="+51 9XX XXX XXX" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} required />
                   <span className="helper-text">Los compradores enviarán sus pedidos directamente a este número.</span>
                 </div>
                 <div className="form-group">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <label style={{ margin: 0 }}>Instagram (@usuario)</label>
-                    {instagram && (
-                      <button type="button" onClick={() => handleImportInstagram(instagram)} disabled={isImportingInsta} style={{ background: "none", border: "none", color: "var(--color-ink)", fontSize: "0.75rem", fontWeight: 500, cursor: "pointer", display: "flex", alignItems: "center", gap: "0.25rem", padding: 0, textDecoration: "underline" }}>
-                        {isImportingInsta ? <Loader2 size={12} className="spin" /> : <Sparkles size={12} />} Sincronizar
-                      </button>
-                    )}
-                  </div>
-                  <input type="text" className="input" placeholder="@mitienda" value={instagram} onChange={(e) => setInstagram(e.target.value)} />
+                  <label htmlFor="instagram">Instagram (@usuario)</label>
+                  <input id="instagram" type="text" className="input" placeholder="@mitienda" value={instagram} onChange={(e) => setInstagram(e.target.value)} />
                 </div>
+              </div>
+              <div className="form-group">
+                <label htmlFor="facebook">Facebook (opcional)</label>
+                <input id="facebook" className="input" value={facebook} onChange={(e) => setFacebook(e.target.value)} placeholder="Página de tu tienda" />
               </div>
               <div className="form-group">
                 <label>Descripción / Bio</label>
@@ -419,9 +340,9 @@ function SettingsContent() {
                   </div>
 
                   <a
-                    href={`https://wa.me/51906013310?text=${encodeURIComponent(
+                    href={activationLink(
                       `Hola KUBO Studio, solicito activar la suscripción para mi tienda ${store?.name || name} (slug: ${store?.slug || slug})`
-                    )}`}
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn--primary btn--sm"
@@ -541,7 +462,7 @@ function SettingsContent() {
                     </div>
                     <div className="form-group" style={{ margin: 0 }}>
                       <label>Número de teléfono</label>
-                      <input type="tel" className="input" placeholder="987 654 321" value={newWallet.phone || ""} onChange={(e) => setNewWallet((p) => ({ ...p, phone: e.target.value }))} />
+                      <input type="tel" className="input" placeholder="9XX XXX XXX" value={newWallet.phone || ""} onChange={(e) => setNewWallet((p) => ({ ...p, phone: e.target.value }))} />
                     </div>
                   </div>
                   <div className="form-group" style={{ marginBottom: "0.75rem" }}>
@@ -631,11 +552,11 @@ function SettingsContent() {
                   </div>
                   <div className="form-group" style={{ marginBottom: "0.75rem" }}>
                     <label>Número de cuenta</label>
-                    <input type="text" className="input" placeholder="Ej. 194-123456789-0-01" value={newBank.account_number || ""} onChange={(e) => setNewBank((p) => ({ ...p, account_number: e.target.value }))} />
+                    <input type="text" className="input" placeholder="Ej. XXX-XXXXXXXXX-X-XX" value={newBank.account_number || ""} onChange={(e) => setNewBank((p) => ({ ...p, account_number: e.target.value }))} />
                   </div>
                   <div className="form-group" style={{ marginBottom: "0.75rem" }}>
                     <label>CCI (Código de Cuenta Interbancario)</label>
-                    <input type="text" className="input" placeholder="Ej. 002-194-001234567890-12" value={newBank.cci || ""} onChange={(e) => setNewBank((p) => ({ ...p, cci: e.target.value }))} />
+                    <input type="text" className="input" placeholder="Ej. XXX-XXX-XXXXXXXXXXXX-XX" value={newBank.cci || ""} onChange={(e) => setNewBank((p) => ({ ...p, cci: e.target.value }))} />
                   </div>
                   <div style={{ display: "flex", gap: "0.5rem" }}>
                     <button type="button" className="btn btn--primary btn--sm" onClick={handleAddBank}><Check size={14} /> Agregar</button>

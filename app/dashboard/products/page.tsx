@@ -29,8 +29,6 @@ import {
   Loader2,
   AlertCircle,
   Camera,
-  Link2,
-  Sparkles,
   GripVertical,
   ArrowUpDown,
   ArrowUp,
@@ -63,12 +61,6 @@ export default function ProductsDashboardPage() {
   const [showStock, setShowStock] = useState<boolean>(true); // show stock in public store
   const [showPrice, setShowPrice] = useState<boolean>(true); // show price in public store
   const [onDemand, setOnDemand] = useState<boolean>(false); // product is on-demand / pre-order
-
-  // URL Import State
-  const [importUrl, setImportUrl] = useState("");
-  const [isImporting, setIsImporting] = useState(false);
-  const [importSuccess, setImportSuccess] = useState<string | null>(null);
-  const [importError, setImportError] = useState<string | null>(null);
 
   // Sorting & Drag-and-Drop State
   const [sortMode, setSortMode] = useState<ProductSortMode>("custom");
@@ -229,10 +221,6 @@ export default function ProductsDashboardPage() {
   const handleOpenCreate = () => {
     setEditingProduct(null);
     setErrorMessage(null);
-    setImportUrl("");
-    setIsImporting(false);
-    setImportSuccess(null);
-    setImportError(null);
     setName("");
     setPrice("");
     setCategory("General");
@@ -247,51 +235,6 @@ export default function ProductsDashboardPage() {
     setShowPrice(true);
     setOnDemand(false);
     setIsModalOpen(true);
-  };
-
-  const handleImportFromUrl = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!importUrl.trim()) {
-      setImportError("Por favor ingresa la URL de la página del producto.");
-      return;
-    }
-
-    setIsImporting(true);
-    setImportError(null);
-    setImportSuccess(null);
-
-    try {
-      const res = await fetch("/api/products/import-url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: importUrl.trim() }),
-      });
-
-      const json = await res.json();
-
-      if (!res.ok || !json.success) {
-        throw new Error(json.error || "No se pudo extraer la información del producto.");
-      }
-
-      const { data } = json;
-
-      if (data.name) setName(data.name);
-      if (data.price) setPrice(data.price);
-      if (data.description) setDescription(data.description);
-      if (data.category) setCategory(data.category);
-      if (data.brand) setBrand(data.brand);
-      if (Array.isArray(data.images) && data.images.length > 0) {
-        setImages(data.images);
-      }
-
-      setImportSuccess(
-        `¡Producto "${data.name || "importado"}" extraído con éxito! Revisa o ajusta los datos abajo.`
-      );
-    } catch (err: any) {
-      setImportError(err.message || "Error al importar el producto desde la URL.");
-    } finally {
-      setIsImporting(false);
-    }
   };
 
   const handleOpenEdit = (prod: Product) => {
@@ -1356,176 +1299,6 @@ export default function ProductsDashboardPage() {
             )}
 
             <form onSubmit={handleSaveProduct}>
-              {/* Sección de Importación desde Enlace Web (Solo en modo Nuevo Producto) */}
-              {!editingProduct && (
-                <div
-                  style={{
-                    backgroundColor: "var(--color-surface-alt, #faf5f0)",
-                    border: "1px solid var(--color-hairline, rgba(35, 20, 10, 0.08))",
-                    borderRadius: "12px",
-                    padding: "16px 18px",
-                    marginBottom: "1.25rem",
-                    boxShadow: "0 1px 3px rgba(35, 20, 10, 0.03)",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      marginBottom: "4px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "26px",
-                        height: "26px",
-                        borderRadius: "6px",
-                        backgroundColor: "rgba(217, 119, 66, 0.12)",
-                        color: "#d97742",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <Sparkles size={15} />
-                    </div>
-                    <h3
-                      style={{
-                        fontSize: "0.875rem",
-                        fontWeight: 600,
-                        color: "var(--color-ink, #232323)",
-                        margin: 0,
-                      }}
-                    >
-                      Importar producto con link
-                    </h3>
-                  </div>
-                  <p
-                    style={{
-                      fontSize: "0.75rem",
-                      color: "var(--color-mid-gray, #737373)",
-                      margin: "0 0 10px 0",
-                      lineHeight: 1.45,
-                    }}
-                  >
-                    Pega el enlace de cualquier tienda o página web para autocompletar nombre, precio, descripción y fotos al instante.
-                  </p>
-
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: "8px",
-                    }}
-                  >
-                    <div style={{ position: "relative", flex: 1 }}>
-                      <input
-                        type="url"
-                        className="input"
-                        placeholder="https://tienda.com/producto/..."
-                        value={importUrl}
-                        onChange={(e) => setImportUrl(e.target.value)}
-                        disabled={isImporting}
-                        style={{
-                          height: "40px",
-                          fontSize: "0.8125rem",
-                          paddingLeft: "34px",
-                          backgroundColor: "var(--color-paper, #ffffff)",
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            handleImportFromUrl();
-                          }
-                        }}
-                      />
-                      <Link2
-                        size={15}
-                        style={{
-                          position: "absolute",
-                          left: "11px",
-                          top: "50%",
-                          transform: "translateY(-50%)",
-                          color: "var(--color-mid-gray, #737373)",
-                          pointerEvents: "none",
-                        }}
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleImportFromUrl}
-                      disabled={isImporting || !importUrl.trim()}
-                      className="btn btn--secondary"
-                      style={{
-                        height: "40px",
-                        padding: "0 18px",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        fontWeight: 600,
-                        fontSize: "0.8125rem",
-                        whiteSpace: "nowrap",
-                        borderRadius: "8px",
-                      }}
-                    >
-                      {isImporting ? (
-                        <>
-                          <Loader2 size={15} className="spinner" />
-                          <span>Importando...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles size={15} />
-                          <span>Importar</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {importSuccess && (
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: "8px",
-                        backgroundColor: "#f0faf4",
-                        border: "1px solid rgba(22, 101, 52, 0.2)",
-                        color: "#166534",
-                        padding: "8px 12px",
-                        borderRadius: "8px",
-                        marginTop: "10px",
-                        fontSize: "0.75rem",
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      <Check size={16} style={{ flexShrink: 0, marginTop: "1px" }} />
-                      <span>{importSuccess}</span>
-                    </div>
-                  )}
-
-                  {importError && (
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: "8px",
-                        backgroundColor: "#fef2f2",
-                        border: "1px solid rgba(185, 28, 28, 0.2)",
-                        color: "#b91c1c",
-                        padding: "8px 12px",
-                        borderRadius: "8px",
-                        marginTop: "10px",
-                        fontSize: "0.75rem",
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      <AlertCircle size={16} style={{ flexShrink: 0, marginTop: "1px" }} />
-                      <span>{importError}</span>
-                    </div>
-                  )}
-                </div>
-              )}
-
               <div className="form-group">
                 <label>Nombre del producto *</label>
                 <input

@@ -1,12 +1,8 @@
 @import '../variables';
 @import '../mixins';
 
-// ==============================================================================
-// ONBOARDING - LIGHT THEME (Cookbooker warm palette)
-// ==============================================================================
-
 .container {
-  // Theme — inherits Cookbooker light palette from globals
+
   --color-canvas: #f9f4ef;
   --color-paper: #ffffff;
   --color-surface-alt: #fdf7f2;
@@ -426,5 +422,4 @@
     white-space: nowrap;
   }
 }
-
 

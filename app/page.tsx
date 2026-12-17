@@ -279,7 +279,7 @@ export default function HomePage() {
                     <div className={styles.whatsappSnippet}>
                       <div className={styles.whatsappSnippet__text}>
                         <strong>Mensaje inteligente:</strong>{" "}
-                        &ldquo;¡Hola Carlos! Tu pedido #1042 está confirmado y en camino...&rdquo;
+                        &ldquo;¡Hola! Tu pedido #1042 está confirmado y en camino...&rdquo;
                       </div>
                       <span className="btn btn--primary btn--sm" style={{ flexShrink: 0, padding: "3px 10px" }}>
                         <MessageCircle size={13} /> Enviar
@@ -408,8 +408,8 @@ export default function HomePage() {
                             </thead>
                             <tbody>
                               {[
-                                { id: "#1042", name: "Carlos Mendoza", dni: "72345678 • 987654321", product: "Polo Heavyweight (x1)", total: "S/ 89.00", badge: <span className="badge badge--new">Nuevo</span>, action: <span className="btn btn--secondary btn--sm" style={{ padding: "3px 10px", fontSize: "11px" }}><MessageCircle size={12} /> Coordinar</span> },
-                                { id: "#1041", name: "Andrea Rojas", dni: "45892103 • 912345678", product: "Tote Bag Canvas (x2)", total: "S/ 110.00", badge: <span className="badge badge--contacted">Contactado</span>, action: <span className="btn btn--secondary btn--sm" style={{ padding: "3px 10px", fontSize: "11px" }}><Check size={12} /> Confirmar</span> },
+                                { id: "#1042", name: "Cliente Demo A", dni: "XXXXXXXX • 9XXXXXXXX", product: "Polo Heavyweight (x1)", total: "S/ 89.00", badge: <span className="badge badge--new">Nuevo</span>, action: <span className="btn btn--secondary btn--sm" style={{ padding: "3px 10px", fontSize: "11px" }}><MessageCircle size={12} /> Coordinar</span> },
+                                { id: "#1041", name: "Cliente Demo B", dni: "XXXXXXXX • 9XXXXXXXX", product: "Tote Bag Canvas (x2)", total: "S/ 110.00", badge: <span className="badge badge--contacted">Contactado</span>, action: <span className="btn btn--secondary btn--sm" style={{ padding: "3px 10px", fontSize: "11px" }}><Check size={12} /> Confirmar</span> },
                               ].map((row) => (
                                 <tr key={row.id}>
                                   <td>
@@ -477,12 +477,12 @@ export default function HomePage() {
                               <div style={{ fontSize: "11.5px", color: "#54656f" }}>_Color: Negro, Talla: L_</div>
                             </div>
                             <div style={{ marginTop: "4px" }}><strong>Total:</strong> S/ 89.00</div>
-                            <div><strong>Cliente:</strong> Carlos Mendoza • <strong>DNI:</strong> 72345678</div>
-                            <div><strong>WhatsApp:</strong> 987654321</div>
+                            <div><strong>Cliente:</strong> Cliente Demo A • <strong>DNI:</strong> XXXXXXXX</div>
+                            <div><strong>WhatsApp:</strong> 9XXXXXXXX</div>
                             <div style={{ marginTop: "6px", fontWeight: 500 }}>Quiero confirmar mi compra.</div>
                           </div>
                           <div className={styles.mockWhatsApp__bubbleSeller}>
-                            <div>¡Hola Carlos! 🙌 Recibimos tu pedido #1042 en Mi Tienda.</div>
+                            <div>¡Hola! 🙌 Recibimos tu pedido #1042 en Mi Tienda.</div>
                             <div style={{ marginTop: "4px" }}>
                               Lo tenemos listo para despacho hoy mismo. ¿Deseas pagar por{" "}
                               <strong>Yape</strong> o <strong>transferencia BCP</strong>?

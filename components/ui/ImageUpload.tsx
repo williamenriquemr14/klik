@@ -8,7 +8,6 @@ import {
   X,
   Loader2,
   AlertCircle,
-  Link as LinkIcon,
   CheckCircle2,
   RefreshCw,
 } from 'lucide-react';
@@ -35,8 +34,6 @@ export default function ImageUpload({
   const [isUploading, setIsUploading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [showUrlInput, setShowUrlInput] = useState(false);
-  const [inputUrlValue, setInputUrlValue] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = async (file: File) => {
@@ -106,15 +103,6 @@ export default function ImageUpload({
     setErrorMessage(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
-    }
-  };
-
-  const handleApplyUrl = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (inputUrlValue.trim()) {
-      onChange(inputUrlValue.trim());
-      setShowUrlInput(false);
-      setInputUrlValue('');
     }
   };
 
@@ -217,39 +205,6 @@ export default function ImageUpload({
         onChange={handleInputChange}
         className={styles.hiddenInput}
       />
-
-      {/* Alternativa de ingresar URL directa si se desea */}
-      {!value && (
-        <div className={styles.urlSection}>
-          <button
-            type="button"
-            className={styles.urlToggle}
-            onClick={() => setShowUrlInput(!showUrlInput)}
-          >
-            <LinkIcon size={12} />
-            {showUrlInput ? 'Ocultar ingreso por enlace' : 'O pegar enlace / URL directa'}
-          </button>
-
-          {showUrlInput && (
-            <div className={styles.urlInputRow}>
-              <input
-                type="url"
-                className="input"
-                placeholder="https://ejemplo.com/mi-logo.png"
-                value={inputUrlValue}
-                onChange={(e) => setInputUrlValue(e.target.value)}
-              />
-              <button
-                type="button"
-                className="btn btn--secondary btn--sm"
-                onClick={handleApplyUrl}
-              >
-                Aplicar
-              </button>
-            </div>
-          )}
-        </div>
-      )}
 
       {helperText && <span className={styles.helperText}>{helperText}</span>}
 

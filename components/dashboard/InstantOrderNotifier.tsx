@@ -16,15 +16,6 @@ interface NotifiedOrder {
   created_at?: string;
 }
 
-// Ruta del archivo de audio personalizado en la carpeta public:
-// Rutas de audio personalizadas soportadas en public/sounds/:
-const AUDIO_SOURCES = [
-  '/sounds/order-notification.m4a',
-  '/sounds/order-notification.mp3',
-  '/sounds/order-notification.ogg',
-  '/sounds/order-notification.wav',
-];
-
 export default function InstantOrderNotifier() {
   const { store } = useDashboard();
   const [activeAlert, setActiveAlert] = useState<NotifiedOrder | null>(null);
@@ -72,37 +63,16 @@ export default function InstantOrderNotifier() {
     }
   }, []);
 
-  // Reproducción de sonido: intenta archivo de audio personalizado (.m4a, .mp3, .wav), si no existe usa Web Audio
   const playSaleChime = useCallback(() => {
     if (soundMuted) return;
 
-    let played = false;
-    const tryPlaySource = (index: number) => {
-      if (index >= AUDIO_SOURCES.length) {
-        if (!played) playSynthesizedChime();
-        return;
-      }
-      try {
-        const audio = new Audio(AUDIO_SOURCES[index]);
-        audio.volume = 0.95;
-        const promise = audio.play();
-        if (promise !== undefined) {
-          promise
-            .then(() => {
-              played = true;
-            })
-            .catch(() => {
-              tryPlaySource(index + 1);
-            });
-        } else {
-          tryPlaySource(index + 1);
-        }
-      } catch {
-        tryPlaySource(index + 1);
-      }
-    };
-
-    tryPlaySource(0);
+    try {
+      const audio = new Audio('/sounds/order-notification.wav');
+      audio.volume = 0.95;
+      audio.play().catch(playSynthesizedChime);
+    } catch {
+      playSynthesizedChime();
+    }
   }, [soundMuted, playSynthesizedChime]);
 
   // Manejar recepción de nueva orden

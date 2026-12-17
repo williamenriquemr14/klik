@@ -34,9 +34,9 @@ export default function ReclamacionesPage() {
     e.preventDefault();
     setLoading(true);
 
-    // Generate compliant sequential/timestamp code
+    // Referencia efímera para la vista local.
     const uniqueNumber = Math.floor(100000 + Math.random() * 900000);
-    const code = `KLIK-LR-2026-${uniqueNumber}`;
+    const code = `DEMO-${uniqueNumber}`;
     setCodigoReclamo(code);
 
     setTimeout(() => {
@@ -132,22 +132,17 @@ export default function ReclamacionesPage() {
             <span className="badge badge--soft">Atención al Consumidor</span>
             <h1>Libro de Reclamaciones Virtual</h1>
             <p>
-              Conforme a lo dispuesto por la Ley N° 29571 (Código de Protección y Defensa del
-              Consumidor) y el D.S. N° 011-2011-PCM.
+              Borrador para Perú. Requiere revisión legal antes de su publicación en producción.
             </p>
           </header>
 
           <div className={styles.legalContent}>
             <div className={styles.callout}>
               <p>
-                <strong>Plataforma Proveedora:</strong> Klik (klik.sale) • República del Perú
-                <br />
-                <strong>Razón Social:</strong> Klik Technologies S.A.C.
-                <br />
-                <strong>Plazo de Respuesta Legal:</strong> La formulación del reclamo no impide acudir
-                a otras vías de solución de controversias ni es requisito previo para interponer una
-                denuncia ante el INDECOPI. El proveedor deberá dar respuesta al reclamo en un plazo
-                no mayor a <strong>quince (15) días hábiles</strong> improrrogables.
+                <strong>Formulario de demostración.</strong> Usa datos ficticios.
+                Solo verás un resumen en este dispositivo. Para presentar un reclamo
+                o una queja, utiliza el libro oficial del proveedor que te atendió.
+                Puedes consultar la <a href="https://consumidor.gob.pe/libro-de-reclamaciones/">orientación de Indecopi</a>.
               </p>
             </div>
 
@@ -175,12 +170,10 @@ export default function ReclamacionesPage() {
                     justifyContent: "center",
                   }}
                 >
-                  Hoja de Reclamación Registrada
+                  Vista previa de tu hoja
                 </h2>
                 <p style={{ color: "#a3a3a3", fontSize: "0.9375rem", marginBottom: "1.25rem" }}>
-                  Tu hoja de reclamación ha sido asentada con éxito. Hemos enviado una copia
-                  completa en formato PDF y constancia formal al correo electrónico:{" "}
-                  <strong style={{ color: "#ffffff" }}>{formData.email}</strong>.
+                  Los datos permanecen en esta página. No se envió un correo ni se registró una reclamación.
                 </p>
 
                 <div
@@ -194,7 +187,7 @@ export default function ReclamacionesPage() {
                   }}
                 >
                   <span style={{ fontSize: "0.8125rem", color: "#888", display: "block" }}>
-                    NÚMERO DE RECLAMACIÓN OFICIAL
+                    REFERENCIA DE PRUEBA
                   </span>
                   <strong
                     style={{
@@ -208,10 +201,10 @@ export default function ReclamacionesPage() {
                 </div>
 
                 <div style={{ textAlign: "left", fontSize: "0.85rem", color: "#888", borderTop: "1px solid #242424", paddingTop: "1rem" }}>
-                  <p><strong>Fecha de registro:</strong> {new Date().toLocaleDateString('es-PE')} a las {new Date().toLocaleTimeString('es-PE')}</p>
+                  <p><strong>Fecha de la vista previa:</strong> {new Date().toLocaleDateString('es-PE')} a las {new Date().toLocaleTimeString('es-PE')}</p>
                   <p><strong>Reclamante:</strong> {formData.nombre} ({formData.documentoTipo}: {formData.documentoNumero})</p>
                   <p><strong>Tipo:</strong> {formData.tipoReclamacion.toUpperCase()}</p>
-                  <p>Nuestro equipo legal y de atención al consumidor atenderá tu solicitud dentro del plazo máximo estipulado por el Código de Protección y Defensa del Consumidor (Ley N° 29571).</p>
+                  <p>Este resumen no acredita la recepción de tu solicitud por el proveedor.</p>
                 </div>
 
                 <button
@@ -220,7 +213,7 @@ export default function ReclamacionesPage() {
                   className="btn btn--secondary btn--sm"
                   style={{ marginTop: "1.5rem" }}
                 >
-                  Registrar otra reclamación
+                  Volver al formulario
                 </button>
               </div>
             ) : (
@@ -238,7 +231,7 @@ export default function ReclamacionesPage() {
                     <input
                       type="text"
                       required
-                      placeholder="Ej. Juan Pérez Quispe"
+                      placeholder="Ej. Persona de prueba"
                       value={formData.nombre}
                       onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
                       style={{
@@ -282,7 +275,7 @@ export default function ReclamacionesPage() {
                       <input
                         type="text"
                         required
-                        placeholder="Ej. 72485910"
+                        placeholder="Ej. XXXXXXXX"
                         value={formData.documentoNumero}
                         onChange={(e) => setFormData({ ...formData, documentoNumero: e.target.value })}
                         style={{
@@ -326,7 +319,7 @@ export default function ReclamacionesPage() {
                     <input
                       type="tel"
                       required
-                      placeholder="999 999 999"
+                      placeholder="9XX XXX XXX"
                       value={formData.telefono}
                       onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
                       style={{
@@ -455,7 +448,7 @@ export default function ReclamacionesPage() {
                         checked={formData.tipoReclamacion === "reclamo"}
                         onChange={() => setFormData({ ...formData, tipoReclamacion: "reclamo" })}
                       />
-                      <strong>Reclamo</strong> (Disconformidad con el servicio o cobro)
+                      <strong>Reclamo</strong> (Problema con la compra o el servicio)
                     </label>
                     <label style={{ display: "flex", alignItems: "center", gap: "6px", cursor: "pointer", color: "#fff" }}>
                       <input
@@ -465,7 +458,7 @@ export default function ReclamacionesPage() {
                         checked={formData.tipoReclamacion === "queja"}
                         onChange={() => setFormData({ ...formData, tipoReclamacion: "queja" })}
                       />
-                      <strong>Queja</strong> (Malestar en la atención recibida)
+                      <strong>Queja</strong> (Problema con la atención)
                     </label>
                   </div>
                 </div>
@@ -518,10 +511,7 @@ export default function ReclamacionesPage() {
                   <label style={{ display: "flex", alignItems: "flex-start", gap: "8px", fontSize: "0.8125rem", color: "#aaa", cursor: "pointer" }}>
                     <input type="checkbox" required style={{ marginTop: "3px" }} />
                     <span>
-                      Declaro bajo juramento ser el titular del servicio o compra indicada y que los
-                      datos consignados en la presente Hoja de Reclamación son verídicos, autorizando
-                      el tratamiento de mis datos de contacto exclusivamente para la notificación de
-                      la respuesta legal correspondiente.
+                      Entiendo que esta prueba solo muestra un resumen y que debo usar el canal oficial del proveedor para presentar mi solicitud.
                     </span>
                   </label>
                 </div>
@@ -533,7 +523,7 @@ export default function ReclamacionesPage() {
                   style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
                 >
                   <Send size={16} />
-                  {loading ? "Registrando hoja oficial..." : "Enviar Hoja de Reclamación"}
+                  {loading ? "Preparando vista previa..." : "Ver resumen de prueba"}
                 </button>
               </form>
             )}

@@ -23,6 +23,7 @@ build/
 dist/
 *.tsbuildinfo
 next-env.d.ts.bak
+next-env.d.ts
 
 # ------------------------------------------------------------------------------
 # 3. Variables de Entorno & Secretos (¡Crítico para Producción!)
@@ -121,3 +122,7 @@ test-results/
 tmp/
 temp/
 scratch/
+
+# Local tooling and review documents
+graphify-out/
+.agents/

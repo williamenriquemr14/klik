@@ -143,7 +143,7 @@ function RegisterForm() {
               id="name"
               type="text"
               className="input"
-              placeholder="Ej. Ana Morales"
+              placeholder="Ej. Persona de prueba"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -156,7 +156,7 @@ function RegisterForm() {
               id="email"
               type="email"
               className="input"
-              placeholder="ana@negocio.com"
+              placeholder="tienda@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

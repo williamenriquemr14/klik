@@ -211,42 +211,6 @@
 }
 
 // ---------------------------------------------------------------------------
-// ALTERNATIVA DE URL DIRECTA
-// ---------------------------------------------------------------------------
-.urlSection {
-  margin-top: 0.5rem;
-}
-
-.urlToggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: $font-size-caption;
-  color: var(--color-mid-gray, #{$color-mid-gray});
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px 0;
-  transition: color $transition-fast;
-
-  &:hover {
-    color: var(--color-ink, #{$color-ink});
-    text-decoration: underline;
-  }
-}
-
-.urlInputRow {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-
-  input {
-    flex: 1;
-  }
-}
-
-// ---------------------------------------------------------------------------
 // HELPER & ERROR TEXTS
 // ---------------------------------------------------------------------------
 .helperText {

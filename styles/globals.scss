@@ -2,28 +2,27 @@
 @import './mixins';
 
 :root {
-  /* Colors — Cookbooker palette */
-  --color-primary: #d97742;
-  --color-primary-hover: #c4662f;
-  --color-primary-subtle: #fdf0e8;
-  --color-on-primary: #ffffff;
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-primary-subtle: #{$color-primary-subtle};
+  --color-on-primary: #{$color-on-primary};
 
-  --color-canvas: #f9f4ef;
-  --color-paper: #ffffff;
-  --color-surface-alt: #fdf7f2;
-  --color-ink: #232323;
-  --color-ink-soft: #3d2e22;
+  --color-canvas: #{$color-canvas};
+  --color-paper: #{$color-paper};
+  --color-surface-alt: #{$color-surface-alt};
+  --color-ink: #{$color-ink};
+  --color-ink-soft: #{$color-ink-soft};
   --color-mid-gray: rgba(35, 35, 35, 0.55);
   --color-hairline: #e8ddd4;
-  --color-ember: #e7000b;
+  --color-ember: #{$color-ember};
 
   /* Dark warm surfaces */
-  --color-dark-canvas: #1a0e06;
-  --color-dark-paper: #261508;
-  --color-dark-surface: #2e1a0a;
+  --color-dark-canvas: #{$color-dark-canvas};
+  --color-dark-paper: #{$color-dark-paper};
+  --color-dark-surface: #{$color-dark-surface};
   --color-dark-hairline: rgba(217, 119, 66, 0.18);
-  --color-dark-ink: #f5ebe0;
-  --color-dark-muted: #a08060;
+  --color-dark-ink: #{$color-dark-ink};
+  --color-dark-muted: #{$color-dark-muted};
 
   /* Typography — Inter */
   --font-body: var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -51,19 +50,13 @@
 
   /* Typography — Weights */
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
+  --font-weight-medium: #{$font-weight-medium};
+  --font-weight-semibold: #{$font-weight-semibold};
 
-  /* Spacing — 1px base, practical Cookbooker scale */
   --spacing-unit: 1px;
-  --spacing-6: 6px;
-  --spacing-8: 8px;
-  --spacing-10: 10px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
-  --spacing-28: 28px;
-  --spacing-48: 48px;
+  @each $step in 6, 8, 10, 12, 16, 20, 28, 48 {
+    --spacing-#{$step}: #{$step * 1px};
+  }
 
   /* Layout */
   --page-max-width: 1280px;
@@ -72,10 +65,10 @@
   --element-gap: 8px;
 
   /* Border Radius — Cohesive, modern scale */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
 
   /* Named Radii */
   --radius-cards: 12px;
@@ -86,19 +79,18 @@
   --radius-buttons: 8px;
 
   /* Shadows — Gentle and non-aggressive */
-  --shadow-subtle: 0 1px 3px rgba(35, 20, 10, 0.04), 0 4px 12px rgba(35, 20, 10, 0.03);
-  --shadow-sm: 0 1px 2px rgba(35, 20, 10, 0.04), 0 2px 6px rgba(35, 20, 10, 0.02);
-  --shadow-md: 0 3px 8px -1px rgba(35, 20, 10, 0.05), 0 8px 20px -2px rgba(35, 20, 10, 0.04);
-  --shadow-lg: 0 6px 20px -3px rgba(35, 20, 10, 0.06), 0 14px 32px -4px rgba(35, 20, 10, 0.04);
-  --shadow-hover: 0 8px 24px -2px rgba(217, 119, 66, 0.12), 0 3px 8px -1px rgba(35, 20, 10, 0.04);
+  --shadow-subtle: #{$shadow-subtle};
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-hover: #{$shadow-hover};
 
   /* Surfaces */
-  --surface-canvas: #f9f4ef;
-  --surface-sidebar: #fdf7f2;
-  --surface-card: #ffffff;
-  --surface-input-fill: #fdf7f2;
+  --surface-canvas: #{$color-canvas};
+  --surface-sidebar: #{$color-surface-alt};
+  --surface-card: #{$color-paper};
+  --surface-input-fill: #{$color-surface-alt};
 
-  /* Motion — Cookbooker: 150ms / ease uniform */
   --duration-fast: 150ms;
   --duration-base: 150ms;
   --duration-slow: 150ms;
@@ -152,9 +144,6 @@ img {
   display: block;
 }
 
-// ==============================================================================
-// Cards — Cookbooker: 8px radius, warm hairline border, warm elevation
-// ==============================================================================
 .card {
   background-color: $color-paper;
   border-radius: $radius-cards;
@@ -375,9 +364,6 @@ img {
   }
 }
 
-// ==============================================================================
-// Badges — Cookbooker: 6px radius, compact editorial tags
-// ==============================================================================
 .badge {
   display: inline-flex;
   align-items: center;
@@ -453,9 +439,6 @@ img {
   }
 }
 
-// ==============================================================================
-// Stat Block — Cookbooker: Newsreader display, orange accent values
-// ==============================================================================
 .stat-block {
   display: flex;
   flex-direction: column;

@@ -6,8 +6,7 @@ import Logo from "@/components/ui/Logo";
 
 export const metadata: Metadata = {
   title: "Términos y Condiciones de Uso | Klik",
-  description:
-    "Términos y condiciones legales para el uso de la plataforma de catálogos y gestión de pedidos Klik.",
+  description: "Borrador. Cómo se usa Klik para configurar una tienda y coordinar pedidos.",
 };
 
 export default function TerminosPage() {
@@ -95,203 +94,42 @@ export default function TerminosPage() {
 
         <article className={styles.legalCard}>
           <header>
-            <span className="badge badge--soft">Legal & Cumplimiento</span>
+            <span className="badge badge--soft">Uso de Klik</span>
             <h1>Términos y Condiciones de Uso</h1>
-            <p>Última actualización: Septiembre de 2026 • República del Perú</p>
+            <p>Borrador para Perú. Requiere revisión legal antes de su publicación en producción.</p>
           </header>
 
           <div className={styles.legalContent}>
             <div className={styles.callout}>
-              <p>
-                <strong>Resumen Clave:</strong> Klik es una plataforma de
-                software (SaaS) que permite a negocios crear catálogos en línea
-                y recibir pedidos ordenados a través de WhatsApp. Klik{" "}
-                <strong>no cobra comisiones por venta</strong>,{" "}
-                <strong>no procesa cobros de los compradores</strong> ni
-                interviene en el despacho de productos, siendo el vendedor el
-                único responsable de la calidad, entrega y cobro de sus
-                mercancías.
-              </p>
+              <p>Klik permite publicar un catálogo y recibir pedidos. Antes de pagar, comprueba qué tienda vende el producto y cómo puedes comunicarte con ella.</p>
             </div>
 
-            <h2>1. Aceptación de los Términos</h2>
-            <p>
-              Al registrarte, acceder o utilizar el servicio provisto por{" "}
-              <strong>Klik</strong> (en adelante &quot;la Plataforma&quot;, accesible
-              mediante el dominio <strong>klik.sale</strong> y sus
-              subdominios), aceptas cumplir de manera irrevocable con los
-              presentes Términos y Condiciones, así como con nuestra Política de
-              Privacidad. Si no estás de acuerdo con estos términos, debes
-              abstenerte de utilizar la Plataforma.
-            </p>
+            <h2>1. Configuración de la tienda</h2>
+            <p>Al crear tu catálogo, indica el nombre comercial, un medio de contacto que controles y los datos que quieras mostrar. Revisa la vista pública después de cambiar precios, fotos o variantes.</p>
 
-            <h2>2. Descripción del Servicio</h2>
-            <p>
-              Klik proporciona una solución de software como servicio (SaaS)
-              orientada a emprendedores, marcas y comercios en el Perú. Las
-              funcionalidades incluyen:
-            </p>
-            <ul>
-              <li>
-                Creación y personalización de catálogos digitales optimizados
-                para smartphones.
-              </li>
-              <li>
-                Gestión de productos con imágenes, descripciones, precios en
-                Soles (PEN) y variantes (tallas, colores).
-              </li>
-              <li>
-                Generación de pedidos con registro obligatorio de datos del
-                comprador (incluyendo Documento Nacional de Identidad - DNI,
-                nombre y WhatsApp).
-              </li>
-              <li>
-                Despacho automatizado del resumen de compra hacia el número de
-                WhatsApp oficial del comercio vendedor.
-              </li>
-              <li>
-                Directorio de clientes, métricas de visitas y conversión en
-                tiempo real.
-              </li>
-            </ul>
+            <h2>2. Acceso de prueba</h2>
+            <p>Esta versión recuerda el acceso en el navegador. No valida la contraseña en un servidor. Usa una contraseña ficticia y evita introducir datos personales reales.</p>
 
-            <h2>3. Registro de Cuenta y Veracidad de Información</h2>
-            <p>
-              Para acceder a las funcionalidades de administración, el usuario
-              debe crear una cuenta proporcionando información veraz, precisa y
-              actualizada:
-            </p>
-            <ul>
-              <li>
-                Debes ser mayor de edad (18 años o más) bajo las leyes peruanas
-                para registrar una tienda.
-              </li>
-              <li>
-                Eres responsable exclusivo de resguardar la confidencialidad de
-                tus credenciales de acceso.
-              </li>
-              <li>
-                Klik se reserva el derecho de suspender o cancelar cuentas que
-                utilicen información falsa, identidades suplantadas o nombres de
-                comercios registrados por terceros sin autorización.
-              </li>
-            </ul>
+            <h2>3. Contenido que puedes publicar</h2>
+            <p>Utiliza imágenes, textos y marcas propios o autorizados para ese uso. Comprueba que puedes mostrarlos al público y elimina los que dejes de estar autorizado a usar. No publiques datos de clientes en el catálogo.</p>
 
-            <h2>4. Independencia de las Transacciones Comerciales</h2>
-            <p>
-              <strong>4.1. Relación entre Comprador y Vendedor:</strong> Klik
-              actúa exclusivamente como proveedor de infraestructura
-              tecnológica. La compraventa de productos se celebra directa y
-              exclusivamente entre el comercio vendedor y su cliente a través de
-              WhatsApp o los canales de pago directos coordinados entre ellos
-              (Yape, Plin, transferencias bancarias o contraentrega).
-            </p>
-            <p>
-              <strong>4.2. Cero Comisiones de Intermediación:</strong> Klik no
-              retiene fondos, no cobra comisiones porcentuales sobre las ventas
-              ni custodia dinero de los pedidos. El 100% del valor pagado por el
-              comprador va directo al vendedor.
-            </p>
-            <p>
-              <strong>
-                4.3. Obligaciones Tributarias y Emisión de Comprobantes:
-              </strong>{" "}
-              Es responsabilidad exclusiva del comercio vendedor cumplir con las
-              obligaciones tributarias ante la SUNAT (emisión de boletas de
-              venta, facturas electrónicas y declaraciones correspondientes).
-            </p>
+            <h2>4. Cómo se hace un pedido</h2>
+            <p>Elige los artículos y revisa las cantidades, las variantes y el total en soles. Al continuar, la tienda puede recibir tu pedido aunque después cierres WhatsApp sin enviar el mensaje. Confirma con ella la disponibilidad, el costo del envío y la fecha de entrega.</p>
 
-            <h2>5. Suscripción, Tarifas y Período de Prueba</h2>
-            <ul>
-              <li>
-                <strong>Tarifa Mensual:</strong> Culminada la prueba, el acceso
-                a la plataforma tiene un costo fijo de{" "}
-                <strong>S/ 29.90 Soles por mes</strong> (Plan Klik), el cual
-                otorga productos ilimitados, pedidos ilimitados y soporte
-                prioritario.
-              </li>
-              <li>
-                <strong>Cancelación:</strong> El usuario puede cancelar su
-                suscripción en cualquier momento desde su panel de configuración
-                sin penalidades ni cobros por permanencia mínima.
-              </li>
-            </ul>
+            <h2>5. Pago y entrega</h2>
+            <p>Cada tienda indica sus opciones de pago. Verifica el titular de la cuenta o billetera antes de transferir. Adjuntar una imagen de la operación no confirma el abono. La tienda debe revisarlo y coordinar la entrega contigo.</p>
 
-            <h2>6. Usos Prohibidos y Conducta del Usuario</h2>
-            <p>
-              Está estrictamente prohibido utilizar la Plataforma para ofrecer,
-              promocionar o comercializar:
-            </p>
-            <ul>
-              <li>
-                Sustancias ilícitas, estupefacientes o medicamentos que
-                requieran receta médica sin debida autorización.
-              </li>
-              <li>
-                Armas de fuego, explosivos o artículos prohibidos por la ley
-                peruana.
-              </li>
-              <li>
-                Productos falsificados, réplicas no autorizadas o que vulneren
-                derechos de propiedad intelectual de terceros.
-              </li>
-              <li>Esquemas piramidales, estafas o contenido fraudulento.</li>
-            </ul>
-            <p>
-              Cualquier comercio que infrinja estas disposiciones será dado de
-              baja de forma inmediata e irrevocable, sin derecho a reembolso y
-              pudiendo ser reportado a las autoridades pertinentes (Ministerio
-              Público / Policía Nacional del Perú).
-            </p>
+            <h2>6. Activación del catálogo</h2>
+            <p>Consulta el precio y el período del plan ofrecido antes de solicitar la activación. Algunas funciones del panel y la publicación de la tienda dependen del estado de la suscripción.</p>
 
-            <h2>7. Propiedad Intelectual</h2>
-            <p>
-              William Enrique Medina Rivera publica el código original de Klik
-              bajo la licencia MIT. Al distribuir copias o partes sustanciales
-              del software se deben conservar los avisos de copyright y de
-              permiso de la licencia. Los componentes de terceros conservan
-              sus propias licencias. Las marcas y logotipos pertenecen a sus
-              respectivos titulares. Cada usuario conserva sus derechos sobre
-              las fotos, logotipos y descripciones que carga en su tienda.
-            </p>
+            <h2>7. Si algo sale mal</h2>
+            <p>Para consultar un pedido, solicitar un cambio o informar de un cobro, contacta a la tienda con la referencia de tu compra. Para problemas del panel, escribe a <a href="mailto:soporte@klik.sale">soporte@klik.sale</a>. Estas indicaciones no limitan tus derechos como consumidor en el Perú.</p>
 
-            <h2>8. Limitación de Responsabilidad</h2>
-            <p>
-              En la máxima medida permitida por el Código de Protección y
-              Defensa del Consumidor (Ley N° 29571) y la legislación peruana,
-              Klik no será responsable por:
-            </p>
-            <ul>
-              <li>
-                Incumplimientos en la entrega, retrasos o defectos de los
-                productos comercializados por los vendedores registrados.
-              </li>
-              <li>
-                Disputas o reclamos monetarios entre compradores y vendedores.
-              </li>
-              <li>
-                Interrupciones temporales del servicio derivadas de fallas en
-                proveedores de alojamiento en la nube o en la red de WhatsApp /
-                Meta Platforms Inc.
-              </li>
-            </ul>
+            <h2>8. Licencia del software</h2>
+            <p>William Enrique Medina Rivera distribuye el código original de Klik bajo la licencia MIT. Si redistribuyes el software o una parte sustancial, conserva el aviso de copyright y el texto de permiso. Los componentes externos mantienen sus licencias. La licencia del código no concede derechos sobre las marcas ni los contenidos de cada tienda.</p>
 
-            <h2>9. Modificaciones y Ley Aplicable</h2>
-            <p>
-              Klik podrá actualizar estos Términos periódicamente. Cualquier
-              cambio sustancial será notificado con razonable anticipación en el
-              panel de control o por correo electrónico. Estos términos se rigen
-              e interpretan bajo las leyes de la{" "}
-              <strong>República del Perú</strong>, sometiéndose a la competencia
-              de los jueces y tribunales del distrito judicial de Lima.
-            </p>
-
-            <h2>10. Contacto</h2>
-            <p>
-              Para cualquier consulta legal o aclaración sobre estos Términos,
-              puedes comunicarte con nuestro equipo a través de{" "}
-              <strong>soporte@klik.sale</strong>.
-            </p>
+            <h2>9. Datos del pedido</h2>
+            <p>Consulta la <Link href="/privacidad">política de privacidad</Link> y el aviso sobre <Link href="/cookies">almacenamiento del navegador</Link> antes de usar los formularios.</p>
           </div>
         </article>
       </main>

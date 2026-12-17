@@ -1,3 +1,4 @@
+import { activationLink } from "@/lib/support";
 import { getStoreBySlug } from '@/lib/supabase/db';
 import { Clock, MessageCircle } from 'lucide-react';
 
@@ -93,9 +94,9 @@ export default async function StoreLayout({
           </p>
 
           <a
-            href={`https://wa.me/51906013310?text=${encodeURIComponent(
+            href={activationLink(
               `Hola KUBO Studio, soy el propietario de la tienda ${store.name} (slug: ${store.slug}) y solicito activarla.`
-            )}`}
+            )}
             target="_blank"
             rel="noopener noreferrer"
             style={{

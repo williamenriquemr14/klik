@@ -1,12 +1,8 @@
 @import '../variables';
 @import '../mixins';
 
-// ==============================================================================
-// DASHBOARD - LIGHT THEME (Cookbooker warm palette)
-// ==============================================================================
-
 .layout {
-  // Theme — inherits Cookbooker light palette from globals
+
   --color-canvas: #f9f4ef;
   --color-paper: #ffffff;
   --color-surface-alt: #fdf7f2;

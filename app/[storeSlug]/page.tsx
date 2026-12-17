@@ -1,5 +1,6 @@
 "use client";
 
+import { activationLink } from "@/lib/support";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -189,9 +190,9 @@ export default function PublicStoreCatalogPage() {
               Si eres el propietario de esta tienda, por favor comunícate con KUBO Studio para habilitar tu catálogo.
             </p>
             <a
-              href={`https://wa.me/51906013310?text=${encodeURIComponent(
+              href={activationLink(
                 `Hola KUBO Studio, soy el propietario de la tienda ${store.name} (slug: ${store.slug}) y solicito activarla.`
-              )}`}
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--primary btn--sm"

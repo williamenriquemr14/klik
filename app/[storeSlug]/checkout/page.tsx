@@ -380,7 +380,7 @@ export default function CheckoutPage() {
                     id="checkout-name"
                     type="text"
                     className="input"
-                    placeholder="Ej. Carlos Mendoza"
+                    placeholder="Ej. Cliente Demo A"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -396,7 +396,7 @@ export default function CheckoutPage() {
                     pattern="[0-9]{8}"
                     maxLength={8}
                     className="input"
-                    placeholder="Ej. 72345678"
+                    placeholder="Ej. XXXXXXXX"
                     value={dni}
                     onChange={(e) => setDni(e.target.value.replace(/\D/g, '').slice(0, 8))}
                     required
@@ -409,7 +409,7 @@ export default function CheckoutPage() {
                     id="checkout-phone"
                     type="tel"
                     className="input"
-                    placeholder="Ej. 987654321"
+                    placeholder="Ej. 9XXXXXXXX"
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
                     required

@@ -98,8 +98,8 @@ export default function CookieConsent() {
               margin: 0,
             }}
           >
-            Utilizamos cookies técnicas y almacenamiento local para operar tu catálogo,
-            mantener tu sesión segura y recordar tus productos. No vendemos tus datos.
+            Guardamos el carrito y la sesión en este dispositivo. En esta prueba,
+            elegir solo lo esencial no desactiva las estadísticas internas.
             Consulta nuestra{" "}
             <Link
               href="/cookies"

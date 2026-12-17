@@ -6,8 +6,7 @@ import Logo from "@/components/ui/Logo";
 
 export const metadata: Metadata = {
   title: "Política de Cookies | Klik",
-  description:
-    "Información transparente sobre el uso de cookies, almacenamiento local y tecnologías de seguimiento en la plataforma Klik.",
+  description: "Borrador. Preferencias, sesión local, carrito y estadísticas de Klik.",
 };
 
 export default function CookiesPage() {
@@ -97,156 +96,33 @@ export default function CookiesPage() {
           <header>
             <span className="badge badge--soft">Transparencia & Privacidad</span>
             <h1>Política de Cookies</h1>
-            <p>Última actualización: Octubre de 2026 • República del Perú</p>
+            <p>Borrador para Perú. Requiere revisión legal antes de su publicación en producción.</p>
           </header>
 
           <div className={styles.legalContent}>
             <div className={styles.callout}>
-              <p>
-                <strong>Resumen Clave:</strong> Klik utiliza cookies y almacenamiento local
-                estrictamente para garantizar el funcionamiento técnico del catálogo (mantener
-                tu sesión de vendedor activa, recordar los productos agregados a la bolsa de
-                compras y prevenir abusos de seguridad). <strong>No comercializamos tus datos
-                ni los de tus compradores con intermediarios de publicidad invasiva.</strong>
-              </p>
+              <p>Klik guarda información en el navegador para recuperar tu carrito y recordar tu sesión de prueba. En un equipo compartido, borra los datos del sitio al terminar.</p>
             </div>
 
-            <h2>1. ¿Qué son las Cookies y el Almacenamiento Local?</h2>
-            <p>
-              Las cookies son pequeños archivos de texto que los sitios web almacenan en tu
-              navegador o dispositivo cuando los visitas. Permiten que la plataforma recuerde
-              tus acciones y preferencias (como el inicio de sesión, productos en el carrito o
-              preferencias de navegación) durante un período de tiempo determinado.
-            </p>
-            <p>
-              Asimismo, Klik emplea tecnologías modernas de almacenamiento web HTML5
-              (<strong>localStorage</strong> y <strong>sessionStorage</strong>) para optimizar la
-              velocidad de carga en conexiones móviles y permitir que tus clientes sigan armando
-              su pedido sin perder su progreso si se interrumpe momentáneamente su conexión celular.
-            </p>
+            <h2>1. Qué guarda el navegador</h2>
+            <p>Una cookie puede acompañar las solicitudes a un sitio. El almacenamiento local conserva datos que la aplicación lee desde el propio navegador. Klik usa este último para varias funciones y también puede guardar archivos en caché para abrirlos de nuevo.</p>
 
-            <h2>2. Tipos de Cookies y Tecnologías que Empleamos</h2>
-            <p>
-              En la plataforma <strong>klik.sale</strong> y en los catálogos digitales de los
-              comercios clasificados utilizamos las siguientes categorías de cookies:
-            </p>
-
-            <h3>A. Cookies Técnicas y Estrictamente Necesarias (Obligatorias)</h3>
-            <p>
-              Son esenciales para el funcionamiento básico del servicio y no pueden ser
-              desactivadas en nuestros sistemas, ya que sin ellas la plataforma no podría operar.
-            </p>
+            <h2>2. Datos que puedes encontrar</h2>
             <ul>
-              <li>
-                <strong>sb-*-auth-token (Supabase Auth):</strong> Mantiene la sesión segura y
-                autenticada del comerciante en el panel de control.
-              </li>
-              <li>
-                <strong>klik_cart_state:</strong> Almacena en la memoria del dispositivo los
-                artículos, variantes y cantidades agregadas por el comprador antes de enviarlos
-                a WhatsApp.
-              </li>
-              <li>
-                <strong>klik_cookie_consent:</strong> Registra si el usuario ha aceptado o
-                configurado el aviso de cookies para no solicitarlo repetitivamente.
-              </li>
+              <li><strong>Sesión.</strong> <code>klik_seller_session</code> recuerda datos del vendedor y del plan.</li>
+              <li><strong>Carrito.</strong> Las entradas que empiezan por <code>klik_cart_</code> separan las compras de cada tienda.</li>
+              <li><strong>Preferencias.</strong> El panel recuerda la tienda seleccionada y el orden del catálogo. El aviso guarda tu elección y la fecha en <code>klik_cookie_consent</code> y <code>klik_cookie_consent_date</code>.</li>
+              <li><strong>Estadísticas.</strong> <code>klik_sid</code> identifica el navegador. <code>klik_analytics_events</code> conserva hasta 500 eventos recientes.</li>
             </ul>
 
-            <h3>B. Cookies de Preferencias y Funcionalidad</h3>
-            <p>
-              Permiten recordar configuraciones personalizadas del usuario, como el tema visual
-              seleccionado, filtros aplicados en el catálogo de la tienda o preferencias de
-              ordenamiento de productos.
-            </p>
+            <h2>3. Alcance de tu elección</h2>
+            <p>El aviso permite guardar una preferencia. En la versión actual, elegir solo lo esencial no impide el registro de eventos internos ni su envío al servicio de estadísticas de Klik. Antes de publicar, debe revisarse el funcionamiento de estos controles.</p>
 
-            <h3>C. Cookies Analíticas y de Rendimiento</h3>
-            <p>
-              Nos ayudan a comprender de manera agregada y 100% anónima cómo interactúan los
-              visitantes con las páginas, qué productos son los más visualizados y detectar
-              posibles errores de navegación para mejorar la rapidez y estabilidad de la
-              infraestructura.
-            </p>
+            <h2>4. Enlaces a otros servicios</h2>
+            <p>Si sales del catálogo para contactar por WhatsApp o visitar una red social, ese servicio puede guardar sus propios datos en tu dispositivo.</p>
 
-            <h3>D. Cookies de Terceros y Píxeles de Conversión</h3>
-            <p>
-              Cuando un comerciante activa voluntariamente integraciones de marketing en su
-              tienda, dichas plataformas externas pueden
-              colocar sus propias cookies para el seguimiento de eventos y conversión publicitaria.
-              El tratamiento de esos datos se rige bajo las políticas de privacidad de Meta
-              Platforms Inc. y Google LLC respectivamente.
-            </p>
-
-            <h2>3. Tabla Detallada de Cookies y Almacenamiento</h2>
-            <div style={{ overflowX: "auto", margin: "1.5rem 0" }}>
-              <table
-                style={{
-                  width: "100%",
-                  borderCollapse: "collapse",
-                  fontSize: "0.875rem",
-                  border: "1px solid var(--color-hairline, #242424)",
-                }}
-              >
-                <thead>
-                  <tr style={{ backgroundColor: "rgba(255, 255, 255, 0.05)", textAlign: "left" }}>
-                    <th style={{ padding: "10px", borderBottom: "1px solid #242424" }}>Nombre</th>
-                    <th style={{ padding: "10px", borderBottom: "1px solid #242424" }}>Proveedor</th>
-                    <th style={{ padding: "10px", borderBottom: "1px solid #242424" }}>Propósito</th>
-                    <th style={{ padding: "10px", borderBottom: "1px solid #242424" }}>Duración</th>
-                    <th style={{ padding: "10px", borderBottom: "1px solid #242424" }}>Tipo</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}><code>sb-*-auth-token</code></td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Klik / Supabase</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Autenticación segura del vendedor</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Sesión / 1 año</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Esencial</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}><code>klik_cookie_consent</code></td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Klik</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Consentimiento del aviso de cookies</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>1 año</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Preferencias</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}><code>klik_cart_items</code></td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Klik (LocalStorage)</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Contenido del carrito de compras</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Persistente</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Esencial</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}><code>_ga, _ga_*</code></td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Google Analytics</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Estadísticas anónimas de visitas (opcional)</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>2 años</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Analítica</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}><code>_fbp</code></td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Meta Platforms</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Píxel de Meta activado por la tienda</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>90 días</td>
-                    <td style={{ padding: "8px 10px", borderBottom: "1px solid #242424" }}>Publicidad</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h2>4. ¿Cómo Controlar, Bloquear o Eliminar las Cookies?</h2>
-            <p>
-              Tienes pleno derecho a revocar tu consentimiento o configurar el uso de cookies
-              en cualquier momento desde las opciones de configuración de tu navegador. Ten en
-              cuenta que si bloqueas las cookies técnicas esenciales, es posible que no puedas
-              iniciar sesión en tu panel de administración o que el carrito de compras no retenga
-              los productos seleccionados.
-            </p>
-            <p>
-              Puedes consultar cómo gestionar cookies en los principales navegadores a través de
-              los siguientes enlaces oficiales:
-            </p>
+            <h2>5. Cómo borrar los datos</h2>
+            <p>Los datos locales pueden seguir disponibles al cerrar la pestaña. Desde la configuración del navegador puedes eliminar el almacenamiento y la caché del sitio. Perderás los carritos y preferencias locales. Consulta la guía de tu navegador.</p>
             <ul>
               <li>
                 <a
@@ -286,19 +162,8 @@ export default function CookiesPage() {
               </li>
             </ul>
 
-            <h2>5. Actualizaciones de la Política de Cookies</h2>
-            <p>
-              Klik puede modificar esta Política de Cookies en función de nuevas exigencias
-              legislativas o técnicas. Cualquier cambio sustancial será debidamente informado
-              en esta misma página y a través del banner de consentimiento.
-            </p>
-
-            <h2>6. Contacto</h2>
-            <p>
-              Si tienes preguntas sobre nuestra política de cookies o el manejo de datos en tu
-              navegación, puedes contactarnos en <strong>privacidad@klik.sale</strong> o
-              en <strong>soporte@klik.sale</strong>.
-            </p>
+            <h2>6. Consultas</h2>
+            <p>Para más información, revisa la <Link href="/privacidad">política de privacidad</Link> o escribe a <a href="mailto:privacidad@klik.sale">privacidad@klik.sale</a>.</p>
           </div>
         </article>
       </main>
