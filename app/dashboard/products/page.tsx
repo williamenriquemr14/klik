@@ -387,7 +387,7 @@ export default function ProductsDashboardPage() {
         targetStore = await createStore({
           name: "Mi Tienda",
           slug: "mi-tienda-" + Date.now(),
-          whatsapp: "+51999888777",
+          whatsapp: "+51 XXX XXX XXX",
         });
         if (targetStore) {
           setStore(targetStore);

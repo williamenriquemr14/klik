@@ -46,7 +46,7 @@ export default function LoginPage() {
     localStorage.setItem(
       "klik_seller_session",
       JSON.stringify({
-        email: "vendedor@gmail.com",
+        email: "user@example.com",
         plan: "pro",
       }),
     );
