@@ -117,7 +117,7 @@ export default function TerminosPage() {
             <h2>1. Aceptación de los Términos</h2>
             <p>
               Al registrarte, acceder o utilizar el servicio provisto por{" "}
-              <strong>Klik</strong> (en adelante "la Plataforma", accesible
+              <strong>Klik</strong> (en adelante &quot;la Plataforma&quot;, accesible
               mediante el dominio <strong>klik.sale</strong> y sus
               subdominios), aceptas cumplir de manera irrevocable con los
               presentes Términos y Condiciones, así como con nuestra Política de
@@ -246,12 +246,13 @@ export default function TerminosPage() {
 
             <h2>7. Propiedad Intelectual</h2>
             <p>
-              Todos los derechos de propiedad intelectual sobre el código
-              fuente, diseño visual, logotipos, marcas comerciales y
-              arquitectura de software de Klik pertenecen a sus respectivos
-              titulares. El usuario conserva la total propiedad intelectual
-              sobre sus fotografías de productos, logotipos comerciales y
-              descripciones cargadas en su tienda.
+              William Enrique Medina Rivera publica el código original de Klik
+              bajo la licencia MIT. Al distribuir copias o partes sustanciales
+              del software se deben conservar los avisos de copyright y de
+              permiso de la licencia. Los componentes de terceros conservan
+              sus propias licencias. Las marcas y logotipos pertenecen a sus
+              respectivos titulares. Cada usuario conserva sus derechos sobre
+              las fotos, logotipos y descripciones que carga en su tienda.
             </p>
 
             <h2>8. Limitación de Responsabilidad</h2>
@@ -299,8 +300,7 @@ export default function TerminosPage() {
       <footer className={styles.legalFooter}>
         <div className={styles.legalFooter__inner}>
           <div className={styles.legalFooter__copy}>
-            © {new Date().getFullYear()} Klik (klik.sale) — Todos los
-            derechos reservados.
+            © 2026 William Enrique Medina Rivera · Klik · Código bajo licencia MIT
           </div>
           <div className={styles.legalFooter__links}>
             <Link href="/terminos">Términos y Condiciones</Link>

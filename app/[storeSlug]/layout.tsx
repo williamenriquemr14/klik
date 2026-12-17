@@ -94,7 +94,7 @@ export default async function StoreLayout({
 
           <a
             href={`https://wa.me/51906013310?text=${encodeURIComponent(
-              `Hola KUBOstudio, soy el propietario de la tienda ${store.name} (slug: ${store.slug}) y solicito activarla.`
+              `Hola KUBO Studio, soy el propietario de la tienda ${store.name} (slug: ${store.slug}) y solicito activarla.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -114,7 +114,7 @@ export default async function StoreLayout({
               boxShadow: '0 4px 14px rgba(37, 211, 102, 0.3)',
             }}
           >
-            <MessageCircle size={18} /> Contactar a KUBOstudio
+            <MessageCircle size={18} /> Contactar a KUBO Studio
           </a>
         </div>
       </div>

@@ -1,69 +1,97 @@
 'use client';
 
 import Script from 'next/script';
-import { StoreIntegration } from '@/lib/supabase/types';
+import { useEffect, useRef, useState } from 'react';
+import type { StoreIntegration } from '@/lib/supabase/types';
 
 interface PixelLoaderProps {
   integration: StoreIntegration | null;
 }
 
-export default function PixelLoader({ integration }: PixelLoaderProps) {
-  if (!integration) return null;
+type Pixel = {
+  (...args: unknown[]): void;
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  loaded: boolean;
+  version: string;
+};
 
-  const gaId = integration.google_analytics_id;
-  const metaId = integration.meta_pixel_id;
-  const tiktokId = integration.tiktok_pixel_id;
+type TikTokQueue = unknown[][] & {
+  _i: Record<string, unknown[]>;
+  _t: Record<string, number>;
+  _o: Record<string, object>;
+  page?: () => void;
+};
+
+type AnalyticsWindow = Window & {
+  dataLayer?: IArguments[];
+  gtag?: (...args: unknown[]) => void;
+  fbq?: Pixel;
+  _fbq?: Pixel;
+  TiktokAnalyticsObject?: string;
+  ttq?: TikTokQueue;
+};
+
+const tikTokSource = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+
+function prepareMeta(): Pixel {
+  function dispatch(...args: unknown[]) {
+    if (pixel.callMethod) pixel.callMethod(...args);
+    else pixel.queue.push(args);
+  }
+  const pixel = Object.assign(dispatch, {
+    queue: [] as unknown[][], loaded: true, version: '2.0', push: dispatch,
+  }) as Pixel;
+  return pixel;
+}
+
+export default function PixelLoader({ integration }: PixelLoaderProps) {
+  const google = integration?.google_analytics_id;
+  const meta = integration?.meta_pixel_id;
+  const tikTok = integration?.tiktok_pixel_id;
+
+  const key = JSON.stringify([google, meta, tikTok]);
+  const initialized = useRef('');
+  const [ready, setReady] = useState('');
+
+  // Queue the initial events before Next loads each provider's remote library.
+  useEffect(() => {
+    if (initialized.current === key) return;
+    initialized.current = key;
+    const browser = window as AnalyticsWindow;
+    if (google) {
+      const events = browser.dataLayer ??= [];
+      browser.gtag ??= function () { events.push(arguments); };
+      browser.gtag('js', new Date());
+      browser.gtag('config', google);
+    }
+    if (meta) {
+      const pixel = browser.fbq ??= prepareMeta();
+      browser._fbq ??= pixel;
+      pixel('init', meta);
+      pixel('track', 'PageView');
+    }
+    if (tikTok) {
+      browser.TiktokAnalyticsObject = 'ttq';
+      const queue: TikTokQueue = browser.ttq ??= Object.assign([] as unknown[][], {
+        _i: {}, _t: {}, _o: {},
+      });
+      queue._i[tikTok] = Object.assign([], { _u: tikTokSource });
+      queue._o[tikTok] = {};
+      queue._t[tikTok] = Date.now();
+      if (queue.page) queue.page();
+      else queue.push(['page']);
+    }
+    setReady(key);
+  }, [google, meta, tikTok, key]);
+
+  if (!integration || ready !== key) return null;
 
   return (
     <>
-      {/* Google Analytics (GA4) */}
-      {gaId && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="google-analytics" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${gaId}');
-            `}
-          </Script>
-        </>
-      )}
-
-      {/* Meta Pixel (Facebook / Instagram) */}
-      {metaId && (
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${metaId}');
-            fbq('track', 'PageView');
-          `}
-        </Script>
-      )}
-
-      {/* TikTok Pixel */}
-      {tiktokId && (
-        <Script id="tiktok-pixel" strategy="afterInteractive">
-          {`
-            !function (w, d, t) {
-              w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
-              ttq.load('${tiktokId}');
-              ttq.page();
-            }(window, document, 'ttq');
-          `}
-        </Script>
-      )}
+      {google && <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(google)}`} />}
+      {meta && <Script src="https://connect.facebook.net/en_US/fbevents.js" />}
+      {tikTok && <Script src={`${tikTokSource}?sdkid=${encodeURIComponent(tikTok)}&lib=ttq`} />}
     </>
   );
 }

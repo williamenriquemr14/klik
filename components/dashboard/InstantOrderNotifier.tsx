@@ -21,8 +21,8 @@ interface NotifiedOrder {
 const AUDIO_SOURCES = [
   '/sounds/order-notification.m4a',
   '/sounds/order-notification.mp3',
-  '/sounds/order-notification.wav',
   '/sounds/order-notification.ogg',
+  '/sounds/order-notification.wav',
 ];
 
 export default function InstantOrderNotifier() {

@@ -1,12 +1,6 @@
-Coloca aquí tu archivo de sonido de notificación:
+Klik incluye order-notification.wav, un tono sintetizado con cuatro ondas
+sinusoidales (523,25, 659,25, 783,99 y 1046,5 Hz) separadas por 80 ms.
 
-Ruta exacta esperada:
-public/sounds/order-notification.mp3
-
-Formatos soportados:
-- .mp3 (Recomendado: order-notification.mp3)
-- .wav (order-notification.wav)
-- .ogg (order-notification.ogg)
-
-Si este archivo existe, Klik lo reproducirá automáticamente cada vez que llegue un nuevo pedido.
-Si no se encuentra el archivo, el sistema utilizará el tono sintetizado de respaldo con Web Audio API.
+Para personalizarlo, usa una grabación propia o con permiso de redistribución.
+El reproductor intenta order-notification.m4a, .mp3, .ogg y .wav en ese orden.
+Si no puede reproducir los archivos, genera el tono con Web Audio.

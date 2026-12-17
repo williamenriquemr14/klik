@@ -270,7 +270,7 @@ export default function MultiImageUpload({
               <input
                 type="url"
                 className="input input--sm"
-                placeholder="https://images.unsplash.com/..."
+                placeholder="https://ejemplo.com/producto.jpg"
                 value={manualUrl}
                 onChange={(e) => setManualUrl(e.target.value)}
               />

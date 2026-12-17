@@ -1046,7 +1046,7 @@ export default function ProductsDashboardPage() {
                           <img
                             src={
                               prod.image_url ||
-                              "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=100&fit=crop"
+                              "/product-placeholder.svg"
                             }
                             alt={prod.name}
                             style={{
@@ -1623,7 +1623,7 @@ export default function ProductsDashboardPage() {
                   <input
                     type="text"
                     className="input"
-                    placeholder="Ej. Nike, Klik, Artesanal"
+                    placeholder="Ej. Klik, Artesanal"
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
                   />

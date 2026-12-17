@@ -287,7 +287,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* AVISO DE ACTIVACIÓN PENDIENTE (KUBOstudio 906013310) */}
+        {/* AVISO DE ACTIVACIÓN PENDIENTE (KUBO Studio 906013310) */}
         {store && store.is_active === false && (
           <div
             style={{
@@ -337,14 +337,14 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                 >
                   Para activar tu catálogo y publicar tu tienda, debes confirmar
                   el pago de la suscripción con{" "}
-                  <strong>KUBOstudio</strong>.
+                  <strong>KUBO Studio</strong>.
                 </div>
               </div>
             </div>
 
             <a
               href={`https://wa.me/51906013310?text=${encodeURIComponent(
-                `Hola KUBOstudio, solicito activar la suscripción para mi tienda ${store.name || currentName} (slug: ${store.slug || currentSlug})`
+                `Hola KUBO Studio, solicito activar la suscripción para mi tienda ${store.name || currentName} (slug: ${store.slug || currentSlug})`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -420,7 +420,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                     margin: "0 auto 2rem",
                   }}
                 >
-                  Tu tienda está creada, pero las funciones del panel (catálogo público, inventario de productos y recepción de pedidos por WhatsApp) se encuentran temporalmente bloqueadas hasta confirmar el pago de tu suscripción con <strong>KUBOstudio</strong>.
+                  Tu tienda está creada, pero las funciones del panel (catálogo público, inventario de productos y recepción de pedidos por WhatsApp) se encuentran temporalmente bloqueadas hasta confirmar el pago de tu suscripción con <strong>KUBO Studio</strong>.
                 </p>
 
                 <div
@@ -455,7 +455,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                       1
                     </div>
                     <div style={{ fontSize: "0.85rem", color: "#333", lineHeight: 1.4 }}>
-                      Escríbenos al WhatsApp oficial de <strong>KUBOstudio</strong> solicitando la activación de tu tienda.
+                      Escríbenos al WhatsApp oficial de <strong>KUBO Studio</strong> solicitando la activación de tu tienda.
                     </div>
                   </div>
 
@@ -501,14 +501,14 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                       3
                     </div>
                     <div style={{ fontSize: "0.85rem", color: "#333", lineHeight: 1.4 }}>
-                      El equipo de KUBOstudio activará tu tienda en la base de datos y se desbloquearán todas las funciones y tu catálogo público al instante.
+                      El equipo de KUBO Studio activará tu tienda en la base de datos y se desbloquearán todas las funciones y tu catálogo público al instante.
                     </div>
                   </div>
                 </div>
 
                 <a
                   href={`https://wa.me/51906013310?text=${encodeURIComponent(
-                    `Hola KUBOstudio, solicito activar la suscripción para mi tienda ${store.name || currentName} (slug: ${store.slug || currentSlug})`
+                    `Hola KUBO Studio, solicito activar la suscripción para mi tienda ${store.name || currentName} (slug: ${store.slug || currentSlug})`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -1,5 +1,5 @@
 // Klik Business - Service Worker PWA
-const CACHE_NAME = 'klik-cache-v2';
+const CACHE_NAME = 'klik-cache-v3';
 const PRECACHE_ASSETS = [
   '/',
   '/manifest.json',
@@ -29,7 +29,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames
-          .filter((name) => name !== CACHE_NAME)
+          .filter((name) => name.startsWith('klik-cache-') && name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       );
     }).then(() => self.clients.claim())

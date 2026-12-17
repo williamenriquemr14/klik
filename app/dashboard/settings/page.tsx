@@ -22,7 +22,7 @@ import {
   AlertCircle,
   Save,
   Loader2,
-  Instagram,
+  AtSign,
   Plus,
   Trash2,
   Smartphone,
@@ -293,7 +293,7 @@ function SettingsContent() {
             <div style={{ backgroundColor: "var(--color-canvas)", border: "1px solid var(--color-hairline)", borderRadius: "16px", padding: "1.15rem 1.25rem", marginBottom: "1.5rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.4rem" }}>
                 <div style={{ width: "32px", height: "32px", borderRadius: "50%", backgroundColor: "var(--color-ink)", color: "var(--color-paper)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <Instagram size={17} />
+                  <AtSign size={17} />
                 </div>
                 <div>
                   <h3 style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--color-ink)", margin: 0 }}>Importar detalles desde Instagram</h3>
@@ -420,7 +420,7 @@ function SettingsContent() {
 
                   <a
                     href={`https://wa.me/51906013310?text=${encodeURIComponent(
-                      `Hola KUBOstudio, solicito activar la suscripción para mi tienda ${store?.name || name} (slug: ${store?.slug || slug})`
+                      `Hola KUBO Studio, solicito activar la suscripción para mi tienda ${store?.name || name} (slug: ${store?.slug || slug})`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

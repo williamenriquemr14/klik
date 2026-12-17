@@ -307,7 +307,7 @@ export default function CookiesPage() {
       <footer className={styles.legalFooter}>
         <div className={styles.legalFooter__inner}>
           <div className={styles.legalFooter__copy}>
-            © {new Date().getFullYear()} Klik (klik.sale) — Todos los derechos reservados.
+            © 2026 William Enrique Medina Rivera · Klik · Código bajo licencia MIT
           </div>
           <div className={styles.legalFooter__links}>
             <Link href="/terminos">Términos y Condiciones</Link>

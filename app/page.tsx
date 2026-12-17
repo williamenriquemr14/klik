@@ -583,8 +583,7 @@ export default function HomePage() {
               </footer>
 
               <div className={styles.copyright}>
-                © {new Date().getFullYear()} Klik (klik.sale) — Todos los derechos reservados. Desarrollado por{" "}
-                <a href="https://kubostudio.co" target="_blank" rel="noopener noreferrer">KUBOstudio</a>
+                © 2026 <a href="https://kubostudio.co" target="_blank" rel="noopener noreferrer">William Enrique Medina Rivera</a> · Klik · Código bajo licencia MIT
               </div>
             </div>
           </div>

@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     "gestion de pedidos whatsapp",
     "emprendimiento peru",
   ],
-  authors: [{ name: "Klik", url: "https://klik.sale" }],
-  creator: "Klik",
+  authors: [{ name: "William Enrique Medina Rivera", url: "https://klik.sale" }],
+  creator: "William Enrique Medina Rivera",
   publisher: "Klik",
   applicationName: "Klik",
   formatDetection: {

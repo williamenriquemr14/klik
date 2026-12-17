@@ -25,7 +25,7 @@ import {
   Sparkles,
   Loader2,
   AlertCircle,
-  Instagram,
+  AtSign,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import Logo from "@/components/ui/Logo";
@@ -467,7 +467,7 @@ export default function OnboardingPage() {
                           gap: "0.45rem",
                         }}
                       >
-                        <Instagram size={15} />
+                        <AtSign size={15} />
                         <span
                           style={{
                             fontSize: "0.8125rem",
@@ -777,7 +777,7 @@ export default function OnboardingPage() {
                         id="productBrand"
                         type="text"
                         className="input"
-                        placeholder="Ej. Nike, Klik"
+                        placeholder="Ej. Klik"
                         value={productBrand}
                         onChange={(e) => setProductBrand(e.target.value)}
                       />

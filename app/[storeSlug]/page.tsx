@@ -12,7 +12,7 @@ import { formatCurrency } from "@/lib/utils";
 import {
   ShoppingCart,
   ArrowRight,
-  Instagram,
+  AtSign,
   MessageCircle,
   MapPin,
   Package,
@@ -186,11 +186,11 @@ export default function PublicStoreCatalogPage() {
                 marginBottom: "1.5rem",
               }}
             >
-              Si eres el propietario de esta tienda, por favor comunícate con KUBOstudio para habilitar tu catálogo.
+              Si eres el propietario de esta tienda, por favor comunícate con KUBO Studio para habilitar tu catálogo.
             </p>
             <a
               href={`https://wa.me/51906013310?text=${encodeURIComponent(
-                `Hola KUBOstudio, soy el propietario de la tienda ${store.name} (slug: ${store.slug}) y solicito activarla.`
+                `Hola KUBO Studio, soy el propietario de la tienda ${store.name} (slug: ${store.slug}) y solicito activarla.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -203,7 +203,7 @@ export default function PublicStoreCatalogPage() {
                 margin: "0 auto",
               }}
             >
-              <MessageCircle size={15} /> Contactar a KUBOstudio
+              <MessageCircle size={15} /> Contactar a KUBO Studio
             </a>
           </div>
         </div>
@@ -268,7 +268,7 @@ export default function PublicStoreCatalogPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Instagram size={14} /> {store.instagram.replace(/^@/, "")}
+                  <AtSign size={14} /> {store.instagram.replace(/^@/, "")}
                 </a>
               )}
               {store.whatsapp && (
@@ -351,7 +351,7 @@ export default function PublicStoreCatalogPage() {
                   <img
                     src={
                       prod.image_url ||
-                      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&fit=crop"
+                      "/product-placeholder.svg"
                     }
                     alt={prod.name}
                     loading="lazy"
@@ -524,7 +524,7 @@ export default function PublicStoreCatalogPage() {
         )}
       </div>
 
-      {/* Powered by Klik & KUBOstudio */}
+      {/* Klik */}
       <footer
         style={{
           textAlign: "center",
@@ -563,7 +563,7 @@ export default function PublicStoreCatalogPage() {
               textDecoration: "none",
             }}
           >
-            KUBOstudio
+            William Enrique Medina Rivera
           </a>
         </div>
       </footer>

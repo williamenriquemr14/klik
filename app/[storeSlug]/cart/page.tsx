@@ -70,7 +70,7 @@ export default function CartPage() {
                     <img
                       src={
                         item.imageUrl ||
-                        'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=200&fit=crop'
+                        '/product-placeholder.svg'
                       }
                       alt={item.name}
                     />
@@ -198,7 +198,7 @@ export default function CartPage() {
         </div>
       </div>
 
-      {/* Powered by Klik & KUBOstudio */}
+      {/* Klik */}
       <footer style={{ textAlign: 'center', padding: '1.5rem 1rem', fontSize: '0.75rem', color: '#737373', borderTop: '1px solid #1f1f1f', marginTop: '2rem' }}>
         <div>
           Creado con{' '}
@@ -215,7 +215,7 @@ export default function CartPage() {
             rel="noopener noreferrer"
             style={{ color: '#d97742', fontWeight: 600, textDecoration: 'none' }}
           >
-            KUBOstudio
+            William Enrique Medina Rivera
           </a>
         </div>
       </footer>

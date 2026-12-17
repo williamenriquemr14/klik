@@ -3,7 +3,6 @@
 import React, { useState, useRef } from 'react';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import styles from '@/styles/modules/product-carousel.module.scss';
 import { ChevronLeft, ChevronRight, Camera } from 'lucide-react';
 
@@ -44,8 +43,7 @@ export default function ProductCarousel({ images = [], altText }: ProductCarouse
   const [activeIndex, setActiveIndex] = useState(0);
   const sliderRef = useRef<Slider | null>(null);
 
-  const fallbackImage =
-    'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&fit=crop';
+  const fallbackImage = '/product-placeholder.svg';
 
   const validImages = images.filter((img) => typeof img === 'string' && img.trim().length > 0);
 

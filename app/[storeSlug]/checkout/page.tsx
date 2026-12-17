@@ -521,21 +521,16 @@ export default function CheckoutPage() {
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: isSelected ? '0.75rem' : '0' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                            {wallet.platform === 'Yape' && (
-                              <img
-                                src="/icons/yape.png"
-                                alt="Yape"
-                                width={38}
-                                height={38}
-                              />
-                            )}
-
-                            {wallet.platform === 'Plin' && (
-                              <img
-                                src="/icons/plin.png"
-                                alt="Plin"
-                                width={38}
-                                height={38}
+                            {(wallet.platform === 'Yape' || wallet.platform === 'Plin') && (
+                              <Smartphone
+                                aria-hidden="true"
+                                size={38}
+                                style={{
+                                  padding: 7,
+                                  borderRadius: 10,
+                                  color: 'white',
+                                  background: wallet.platform === 'Yape' ? '#762391' : '#07899a',
+                                }}
                               />
                             )}
                             <div>
@@ -946,7 +941,7 @@ export default function CheckoutPage() {
         </div>
         <div style={{ marginTop: '0.35rem', fontSize: '0.7rem', color: '#666' }}>
           Desarrollado por{' '}
-          <a href="https://kubostudio.co" target="_blank" rel="noopener noreferrer" style={{ color: '#d97742', fontWeight: 600, textDecoration: 'none' }}>KUBOstudio</a>
+          <a href="https://kubostudio.co" target="_blank" rel="noopener noreferrer" style={{ color: '#d97742', fontWeight: 600, textDecoration: 'none' }}>William Enrique Medina Rivera</a>
         </div>
         <div style={{ marginTop: '0.5rem', display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', fontSize: '0.7rem' }}>
           <Link href="/terminos" target="_blank" style={{ color: '#888', textDecoration: 'none' }}>Términos</Link>

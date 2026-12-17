@@ -180,7 +180,7 @@ export async function checkStoreUniqueness(params: StoreUniquenessCheck): Promis
         result.slugTaken = true;
         result.available = false;
         result.field = 'slug';
-        result.message = `El enlace web "qori.business/${cleanSlug}" ya está en uso. Modifica el nombre de la tienda.`;
+        result.message = `El enlace web "klik.sale/${cleanSlug}" ya está en uso. Modifica el nombre de la tienda.`;
         return result;
       }
     }

@@ -187,10 +187,15 @@
       z-index: 5;
 
       li {
+        width: 20px;
+        height: 20px;
         margin: 0;
         padding: 0;
 
         button {
+          display: block;
+          overflow: hidden;
+          font-size: 0;
           width: 8px;
           height: 8px;
           padding: 0;
