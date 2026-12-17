@@ -78,6 +78,15 @@ npm run start
 
 ---
 
-## Licencia
+## Ownership
 
-Desarrollado para **Klik** / **KUBO Studio**. Todos los derechos reservados.
+Klik is an independent personal project developed
+and maintained by William Medina Rivera, founder
+of KUBO Studio.
+
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](./LICENSE) file for details.
+
+Copyright (c) 2026 William Medina Rivera.
