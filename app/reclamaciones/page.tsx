@@ -306,7 +306,7 @@ export default function ReclamacionesPage() {
                     <input
                       type="email"
                       required
-                      placeholder="nombre@gmail.com"
+                      placeholder="user@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       style={{

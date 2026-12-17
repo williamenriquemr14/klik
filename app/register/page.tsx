@@ -77,7 +77,7 @@ function RegisterForm() {
       "klik_seller_session",
       JSON.stringify({
         name: "Emprendedor Klik",
-        email: "vendedor@gmail.com",
+        email: "user@example.com",
         plan: selectedPlan,
         acceptedTerms: true,
         acceptedAt: new Date().toISOString(),
